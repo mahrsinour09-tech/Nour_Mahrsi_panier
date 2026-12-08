@@ -1,1 +1,188 @@
+<!-- Simulateur de panier e-commerce -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panier - Boutique Beauté</title>
+</head>
+<style>
+body {
+    background-color: #fff0f5;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
 
+h1 {
+    color: #e75480;
+    font-size: 35px;
+}
+
+p {
+    color: #555;
+    font-size: 18px;
+}
+header {
+    background-color: #e75480;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+header h1 {
+    color: white;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    font-weight: bold;
+}
+
+section {
+    margin: 40px 0;
+}
+
+.produits {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.produit {
+    background-color: white;
+    padding: 25px;
+    border-radius: 15px;
+    width: 200px;
+    box-shadow: 0 4px 10px #e8b5c5;
+}
+
+button {
+    background-color: #e75480;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+#panier {
+    background-color: white;
+    padding: 25px;
+    border-radius: 15px;
+    max-width: 600px;
+    margin: 40px auto;
+    box-shadow: 0 4px 10px #e8b5c5;
+}
+
+footer {
+    background-color: #e75480;
+    color: white;
+    padding: 10px;
+    margin-top: 40px;
+}
+</style>
+<body>
+<header>
+    <h1>Panier </h1>
+    <nav>
+        <a href="#">Accueil</a>
+        <a href="#produits">Produits</a>
+        <a href="#panier">Mon panier 🛒</a>
+    </nav>
+</header>
+<section class="accueil">
+    <h2>La beauté commence ici 💗</h2>
+    <p>Découvrez notre sélection de produits beauté et prenez soin de vous.</p>
+</section>
+<section id="produits">
+    <h2>Nos produits 🌷</h2>
+
+    <div class="produits">
+
+        <div class="produit">
+            <h3>Gloss Pink</h3>
+            <p>Prix : 15 DT</p>
+            <button onclick="ajouterProduit('Gloss Pink', 15)">
+    Ajouter au panier
+</button>
+        </div>
+
+        <div class="produit">
+            <h3>Blush Rose</h3>
+            <p>Prix : 20 DT</p>
+            <button onclick="ajouterProduit('Blush Rose', 20)">
+    Ajouter au panier
+</button>
+        </div>
+
+        <div class="produit">
+            <h3>Crème hydratante</h3>
+            <p>Prix : 25 DT</p>
+            <button onclick="ajouterProduit('Crème hydratante', 25)">
+    Ajouter au panier
+</button>
+        </div>
+
+    </div>
+</section>
+<section id="panier">
+    <h2>Mon panier 🛒</h2>
+
+    <div id="liste-panier">
+        Votre panier est vide.
+    </div>
+
+    <h3>Total : <span id="total">0</span> DT</h3>
+</section>
+    <h1>Bienvenue chez Panier !</h1>
+
+    <p>Découvrez notre collection de produits beauté.</p>
+<footer>
+    <p>© 2026 Panier - Tous droits réservés 🌸</p>
+</footer>
+<script>
+let panier = [];
+let total = 0;
+
+function ajouterProduit(nom, prix) {
+    panier.push({
+        nom: nom,
+        prix: prix
+    });
+    afficherPanier();
+}
+function afficherPanier() {
+    let liste = document.getElementById("liste-panier");
+
+    liste.innerHTML = "";
+
+    total = 0;
+
+    panier.forEach(function(produit, index) {
+        liste.innerHTML += `
+            <p>
+                ${produit.nom} - ${produit.prix} DT
+                <button onclick="supprimerProduit(${index})">
+                    Supprimer
+                </button>
+            </p>
+        `;
+
+        total += produit.prix;
+    });
+
+    document.getElementById("total").textContent = total;
+}
+    afficherPanier();
+
+function supprimerProduit(index) {
+    panier.splice(index, 1);
+
+    afficherPanier();
+}
+</script>
+</body>
+</html>
